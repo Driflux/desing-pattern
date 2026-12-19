@@ -1,9 +1,11 @@
 package com.designpattern.creational.factorymethod;
 
 public class IDCardFactory extends Factory {
+    private int serial = 100;
+    
     @Override
-    protected Product createProduct(String owner) {
-        return new IDCard(owner);
+    protected synchronized Product createProduct(String owner) {
+        return new IDCard(owner, serial++);
     }
 
     @Override
